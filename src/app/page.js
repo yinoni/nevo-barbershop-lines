@@ -22,6 +22,7 @@ import socket from "./socket";
 import {route} from './consts.js';
 import CustomAlert from "./components/CustomAlert";
 import ErrorMsg from "./components/ErrorMsg";
+import { Modal } from "@mui/material";
 
 
 export default function Home() {
@@ -35,6 +36,18 @@ export default function Home() {
   const hoursRef = useRef(hours);
   const dateRef = useRef(date);
   const [errorMsg, setErrorMsg] = useState("");
+  const [infoModalOpen, setInfoModalOpen] = useState(true);
+
+  const modalInfoText = `לקוחות יקרים,
+
+  החל מתאריך 1.9.2026 מחיר התספורת יתעדכן ל־70 ₪.
+  
+  🎖️ חיילים, מכיניסטים וש”ש המחיר עבורכם נשאר 50 ₪.
+  
+  תודה על ההבנה ❤️
+  מחכה לראות אתכם!`;
+
+  const infoLocalStorageKey = "approvedInfo";
 
   const hoursComponents = hours.map((data, key) => {
     return <MenuItem key={key} value={key}>{data}</MenuItem>
@@ -96,7 +109,8 @@ export default function Home() {
     });
 
     getHours();
-
+    setInfoModalOpen(getLocalStorageItem(infoLocalStorageKey) !== "true");
+    
     return () => {
       socket.off("connect");
     };
@@ -155,9 +169,41 @@ export default function Home() {
 
   }
 
+  function setLocalStorageItem(name, value) {    
+    localStorage.setItem(name, value);  }
+
+  function getLocalStorageItem(name){
+    return localStorage.getItem(name);
+  }
+
+  const onInfoModalSubmit = async () => {
+    setLocalStorageItem(infoLocalStorageKey, true);
+    setInfoModalOpen(false);
+  }
+
   return (
     <div className="container">
       <h1 className="logo">MAB</h1>
+
+      <Modal
+        aria-labelledby="unstyled-modal-title"
+        aria-describedby="unstyled-modal-description"
+        sx={{textAlign: "center"}}
+        open={infoModalOpen}
+        style={{alignContent: 'center'}}
+      >
+        <div className="alert-modal" style={{borderRadius: 10, backgroundColor: 'white', height: 'auto', width: '80%', padding: 50, marginLeft: 'auto', marginRight: 'auto'}}>
+          <h3 className="header alert-modal-header" style={{marginBottom: 5}}>✂️ עדכון מחירים  </h3>
+          <p 
+            dir="rtl" 
+            lang="he" 
+            style={{ whiteSpace: "pre-line", textAlign: "center" }}
+          >
+            {modalInfoText}
+          </p>
+          <Button style={{marginTop: 20}} variant="outlined" onClick={onInfoModalSubmit}>אישור</Button>
+          </div>
+      </Modal>
 
       <TextField sx={{ marginBottom: 4}} required value={fullName} onChange={onFullNameChange} id="standard-basic" label="שם מלא" variant="standard" />
       <TextField sx={{ marginBottom: 1}} required type={"number"} value={phone} onChange={onPhoneChange} id="standard-basic" label="מספר טלפון" variant="standard" />
