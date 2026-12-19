@@ -40,14 +40,10 @@ export default function Home() {
 
   const modalInfoText = `לקוחות יקרים,
 
-  החל מתאריך 1.9.2026 מחיר התספורת יתעדכן ל־70 ₪.
-  
-  🎖️ חיילים, מכיניסטים וש”ש המחיר עבורכם נשאר 50 ₪.
-  
-  תודה על ההבנה ❤️
-  מחכה לראות אתכם!`;
+  עברנו לאתר חדש! לקביעת תור היכנסו לקישור:`;
 
-  const infoLocalStorageKey = "approvedInfo";
+  // new key so customers who dismissed the old notice still see this one
+  const infoLocalStorageKey = "approvedNewSiteInfo";
 
   const hoursComponents = hours.map((data, key) => {
     return <MenuItem key={key} value={key}>{data}</MenuItem>
@@ -193,13 +189,15 @@ export default function Home() {
         style={{alignContent: 'center'}}
       >
         <div className="alert-modal" style={{borderRadius: 10, backgroundColor: 'white', height: 'auto', width: '80%', padding: 50, marginLeft: 'auto', marginRight: 'auto'}}>
-          <h3 className="header alert-modal-header" style={{marginBottom: 5}}>✂️ עדכון מחירים  </h3>
+          <h3 className="header alert-modal-header" style={{marginBottom: 5}}>✂️ עברנו לאתר חדש</h3>
           <p 
             dir="rtl" 
             lang="he" 
             style={{ whiteSpace: "pre-line", textAlign: "center" }}
           >
             {modalInfoText}
+            <br />
+            <a href="https://mabbarber.com" dir="ltr">https://mabbarber.com</a>
           </p>
           <Button style={{marginTop: 20}} variant="outlined" onClick={onInfoModalSubmit}>אישור</Button>
           </div>
